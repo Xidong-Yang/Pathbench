@@ -35,7 +35,9 @@ const smallScreen = matchMedia('(max-width:620px)');
 let group=0, tick=10, timer=null, paused=false;
 const groupSize=()=>smallScreen.matches?2:4;
 const xPos=i=>39+i*35.8;
-const yPos=v=>10+((state.curves ? 4 : 10)-v)*144/(state.curves?12:30);
+const plotHeight=120;
+const plotBottom=10+plotHeight;
+const yPos=v=>10+((state.curves ? 4 : 10)-v)*plotHeight/(state.curves?12:30);
 const colors=['#214fd4','#e15328'];
 function stopReplay() {
   clearInterval(timer);
@@ -70,10 +72,10 @@ function showCurves() {
   const d=state.curves, count=groupSize(), start=group*count;
   const ticks=d?[4,0,-4,-8]:[10,0,-10,-20];
   const grid=ticks.map(n=>'<line class="'+(n?'guide':'zero')+'" x1="39" x2="397" y1="'+yPos(n)+'" y2="'+yPos(n)+'"/><text x="30" y="'+(yPos(n)+5)+'" text-anchor="end">'+signed(n,0)+'</text>').join('');
-  const axis=[0,2,4,6,8,10].map(i=>'<text x="'+xPos(i)+'" y="177" text-anchor="middle">'+(i+2)+'</text>').join('');
+  const axis=[0,2,4,6,8,10].map(i=>'<text x="'+xPos(i)+'" y="'+(plotBottom+23)+'" text-anchor="middle">'+(i+2)+'</text>').join('');
   const graphs=agents.slice(1+start,1+start+count).map((name,k)=>{
     const lines=colors.map((color,h)=>'<polyline stroke="'+color+'" class="series" '+(h?'stroke-dasharray="6 4"':'')+'/><circle r="4.7" stroke="white" stroke-width="1.6" fill="'+color+'"/>').join('');
-    return '<div class="curve" data-agent="'+(k+start)+'"><div class="curveHead">'+name+'<span><b class="plus"></b><b class="minus"></b></span></div><svg viewBox="0 0 410 185" role="slider" aria-label="'+name+' '+tr('probe occurrence','探测次数')+'" aria-valuemin="2" aria-valuemax="12" tabindex="0">'+grid+axis+'<line class="marker" y1="8" y2="154"/>'+lines+'</svg></div>';
+    return '<div class="curve" data-agent="'+(k+start)+'"><div class="curveHead">'+name+'<span><b class="plus"></b><b class="minus"></b></span></div><svg viewBox="0 0 410 '+(plotBottom+31)+'" role="slider" aria-label="'+name+' '+tr('probe occurrence','探测次数')+'" aria-valuemin="2" aria-valuemax="12" tabindex="0">'+grid+axis+'<line class="marker" y1="8" y2="'+plotBottom+'"/>'+lines+'</svg></div>';
   });
   $('#curves').innerHTML=graphs.join('');
   $('#curveGroup').textContent=(start+1)+'–'+(start+count)+' / 8';
