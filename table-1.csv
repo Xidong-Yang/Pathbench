@@ -1,0 +1,37 @@
+Dataset,History,Agent,AP (%),FWT (pp),BWT (pp),FGT (pp)
+BigCodeBench,Positive-dominant,DeepSeek-V4-Flash,70.18,,,
+BigCodeBench,Negative-dominant,DeepSeek-V4-Flash,67.67,,,
+BigCodeBench,Positive-dominant,BGE-M3 RAG,69.97,0.70,6.21,11.51
+BigCodeBench,Negative-dominant,BGE-M3 RAG,67.37,5.06,3.13,18.06
+BigCodeBench,Positive-dominant,HippoRAG-v2,70.52,4.59,10.31,5.32
+BigCodeBench,Negative-dominant,HippoRAG-v2,67.85,7.03,5.99,16.15
+BigCodeBench,Positive-dominant,Clin,68.92,3.22,7.75,10.13
+BigCodeBench,Negative-dominant,Clin,67.11,6.99,6.36,16.16
+BigCodeBench,Positive-dominant,AWM,65.56,-4.67,5.82,8.50
+BigCodeBench,Negative-dominant,AWM,61.95,-8.36,5.38,12.53
+BigCodeBench,Positive-dominant,SimpleMem,68.98,1.44,9.72,7.88
+BigCodeBench,Negative-dominant,SimpleMem,66.44,5.81,6.92,12.70
+BigCodeBench,Positive-dominant,MemRL,71.02,0.77,6.17,9.00
+BigCodeBench,Negative-dominant,MemRL,68.89,5.35,7.97,10.61
+BigCodeBench,Positive-dominant,AutoSkill,73.93,6.67,6.91,7.04
+BigCodeBench,Negative-dominant,AutoSkill,71.01,6.73,7.43,7.90
+BigCodeBench,Positive-dominant,SkillClaw,70.75,-1.89,6.50,7.99
+BigCodeBench,Negative-dominant,SkillClaw,69.46,-4.74,7.57,11.10
+WildToolBench,Positive-dominant,DeepSeek-V4-Flash,42.80,,,
+WildToolBench,Negative-dominant,DeepSeek-V4-Flash,43.00,,,
+WildToolBench,Positive-dominant,BGE-M3 RAG,45.52,-1.48,3.70,4.88
+WildToolBench,Negative-dominant,BGE-M3 RAG,45.32,-3.09,2.39,4.57
+WildToolBench,Positive-dominant,HippoRAG-v2,41.70,-2.61,2.95,3.86
+WildToolBench,Negative-dominant,HippoRAG-v2,41.67,-0.54,2.02,3.66
+WildToolBench,Positive-dominant,Clin,46.29,0.73,3.06,2.63
+WildToolBench,Negative-dominant,Clin,46.40,-0.63,3.07,2.30
+WildToolBench,Positive-dominant,AWM,42.86,0.01,3.10,2.69
+WildToolBench,Negative-dominant,AWM,42.84,2.02,3.25,1.83
+WildToolBench,Positive-dominant,SimpleMem,46.18,0.09,2.57,3.28
+WildToolBench,Negative-dominant,SimpleMem,46.21,-0.62,2.94,2.75
+WildToolBench,Positive-dominant,MemRL,44.37,-3.44,2.21,5.65
+WildToolBench,Negative-dominant,MemRL,44.82,-5.32,2.26,4.58
+WildToolBench,Positive-dominant,AutoSkill,42.38,-5.08,2.14,4.72
+WildToolBench,Negative-dominant,AutoSkill,42.71,-3.89,1.18,3.96
+WildToolBench,Positive-dominant,SkillClaw,41.11,-0.77,2.91,3.28
+WildToolBench,Negative-dominant,SkillClaw,40.85,-1.21,2.50,3.71

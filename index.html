@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PATH-Bench · Path-Dependent Evaluation of Lifelong Agents</title>
+<meta name="description" content="How does an agent's history shape what it can transfer and retain? Compare eight lifelong agents across code generation and multi-turn tool use.">
+<link rel="canonical" href="https://xidong-yang.github.io/Pathbench/">
+<meta property="og:url" content="https://xidong-yang.github.io/Pathbench/">
+<meta property="og:title" content="PATH-Bench · Path-Dependent Evaluation of Lifelong Agents">
+<meta property="og:description" content="The same task, revisited. Explore the results of 200 evaluation paths across two benchmarks.">
+<meta property="og:image" content="https://xidong-yang.github.io/Pathbench/assets/cover.png">
+<meta property="og:image:alt" content="An agent climbs toward the third orange gate after a dip in the staircase. Each gate represents the same probe task.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/agent-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="gh"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11 11 0 0 1 5.9 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.1v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="paper"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+<symbol viewBox="0 0 24 24" id="icon-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol viewBox="0 0 24 24" id="lang"><path d="M2 5h13M8 2v3m4 0c-1 6-5 10-10 12M5 9c1 2 3 4 6 6m1 6 5-13 5 13m-8-4h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="hamb"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol viewBox="0 0 24 24" id="data"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5m0 7a8 3 0 0 1-16 0"/></symbol></svg>
+<header><div class="bar">
+<a class="brand" href="#home"><img src="assets/agent-mark.svg" width="29" height="29" alt="">PATH-Bench</a>
+<div class="toplinks"><a href="https://arxiv.org/abs/2608.01149"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="论文">Paper</span></a>
+<a href="https://github.com/Xidong-Yang/Pathbench"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+<a href="https://github.com/Xidong-Yang/Pathbench/tree/main/paths"><svg aria-hidden="true"><use href="#data"/></svg><span data-zh="数据集">Dataset</span></a></div>
+<a class="scorelink" href="#leaderboard"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 14V9M9 14V3M15 14V6" stroke-width="3"/></svg><span data-zh="排行榜">Leaderboard</span></a>
+<div class="languages"><button lang="en" id="en">EN</button><span>/</span><button lang="zh" id="zh">中文</button></div>
+<button id="sections" aria-label="Contents" aria-expanded="false" aria-controls="contents"><svg><use href="#hamb"/></svg></button>
+</div></header>
+<main id="home">
+<div class="masthead">
+  <div class="intro">
+    <div class="title"><h1>PATH-Bench</h1>
+    <p data-zh="面向终身学习智能体的路径依赖评测">Path-Dependent Evaluation<br>of Lifelong Agents</p></div>
+    <img class="hero-art" src="assets/agent-stairs.png" alt="An agent climbs toward the third orange gate after a dip in the staircase. Each gate represents the same probe task." width="1536" height="1024" fetchpriority="high">
+  </div>
+</div>
+<div class="layout">
+  <aside><nav id="contents">
+    <span data-zh="目录">Contents</span>
+    <a href="#overview" data-zh="评测设计">Benchmark design</a>
+    <a href="#experience" data-zh="经验的作用">Memory vs. baseline</a>
+    <a href="#retention" data-zh="探测表现曲线">Retention curves</a>
+    <a href="#transfer" data-zh="迁移方向的切换">Transfer effects</a>
+    <a href="#leaderboard" data-zh="排行榜">Leaderboard</a>
+    <a href="#citation" data-zh="引用">Citation</a>
+  </nav></aside>
+  <article>
+    <section id="overview">
+      <h2 data-zh="经验越多，旧题就答得越好吗？">Does more experience make an agent better at a familiar task?</h2>
+      <p data-zh="假设一个智能体昨天解出了一道编程题。今天，它又做了几十道别的题。再遇到昨天那道题时，它会用上刚学会的技巧，还是会套用一条不合适的规则？">Imagine an agent that solved a coding problem yesterday. Today, after working through dozens of other problems, it sees the original one again. Will a useful trick from a recent task help it, or will it apply a rule that no longer fits?</p>
+      <p data-zh="PATH-Bench 把这道反复出现的题叫作&lt;strong&gt;探测题&lt;/strong&gt;。我们先测一次初始表现，用 5 个任务热身后再测一次。接着，智能体完成另外 100 个任务，每隔 6 到 12 个任务重做一次原题。探测题只用于打分，作答结果不会写入记忆。">PATH-Bench uses a repeated task as a <strong>probe</strong>. We test it once at the start, again after five warm-up tasks, and then every 6 to 12 tasks as the agent works through 100 more. Only the intervening tasks can update memory. The agent receives no feedback on its probe answers.</p>
+      <div class="facts">
+        <div><b>240</b><span data-zh="任务与场景">Tasks and scenarios</span></div>
+        <div><b>200</b><span data-zh="评测路径">Evaluation paths</span></div>
+        <div><b>8</b><span data-zh="终身学习智能体">Lifelong agents</span></div>
+        <div><b>4</b><span data-zh="评测指标">Metrics</span></div>
+      </div>
+      <h3 data-zh="两类任务，两种经历">Two domains and two kinds of history</h3>
+      <p data-zh="BigCodeBench 包含 120 道 Python 编程题，代码需要通过测试。WildToolBench 包含 120 个多轮对话场景，智能体需要选择合适的工具，填入正确的参数，并跟上用户需求的变化。">BigCodeBench covers 120 Python problems scored by tests. WildToolBench covers 120 multi-turn scenarios where agents have to select tools, supply arguments and track a user’s evolving request.</p>
+      <p data-zh="给模型看一道例题，再让它做另一道题，得分会提高、降低还是不变？我们在三个模型上分别测量，用多数票确定迁移方向。每个数据集有两组历史，各 50 条路径。正迁移为主时，100 个中间任务中有 70 个预计有帮助。负迁移为主时，有 70 个预计会造成干扰。">We test three models on each target with and without an example from another task. If two or more show the same direction of change, we label the pair accordingly. We build 50 paths per history and dataset. In positive-dominant histories, 70 of the 100 intervening tasks are predicted to help the probe. In negative-dominant histories, 70 are predicted to interfere.</p>
+    </section>
+    <section id="experience">
+      <h2 data-zh="加上记忆，平均表现也可能下降">External memory can lower average performance</h2>
+      <p data-zh="我们让 8 个智能体使用同一个主干模型 DeepSeek-V4-Flash，再和不带外部记忆的模型比较。下图是整条路径的平均表现（AP）相对基线的变化。零线左侧表示平均分低于基线。">All eight agents use DeepSeek-V4-Flash. How much does each gain over the same model without external memory? The chart shows the change in average performance (AP) across the full sequence. Bars to the left of zero fall below the memory-free baseline.</p>
+      <figure><div class="toolbar"><div class="tabs" data-key="base" role="group" aria-label="Benchmark"><button>BigCodeBench</button><button>WildToolBench</button></div><div class="legend"><span data-zh="正迁移为主">Positive-dominant</span><span data-zh="负迁移为主">Negative-dominant</span></div></div>
+      <div id="gains"></div>
+      <figcaption id="gainsCaption"></figcaption></figure>
+      <p id="gainsText" aria-live="polite"></p>
+    </section>
+    <section id="retention">
+      <h2 data-zh="热身后的进步能保持多久？">Do early gains last?</h2>
+      <p data-zh="平均分汇总了所有任务，却看不到同一道题的表现怎样变化。我们把第二次探测，也就是热身后的分数，设为零点。曲线跌破零线，表示这次复测的平均分低于热身后。">An average over different tasks can hide what happens to a single skill. Here each line starts at the second probe, just after warm-up. A point below zero means the agent scored lower on the same probe than it did after warming up.</p>
+      <figure><div class="toolbar"><div class="tabs" data-key="curves" role="group" aria-label="Benchmark"><button>BigCodeBench</button><button>WildToolBench</button></div><div class="legend"><span data-zh="正迁移为主">Positive-dominant</span><span data-zh="负迁移为主">Negative-dominant</span></div></div>
+        <div class="scaleNote"><span data-zh="相对热身后的变化，单位为百分点">Change since warm-up, percentage points</span><span id="probeReadout"></span></div>
+        <div id="curves"></div>
+        <div class="pager"><button id="previous" data-zh="上一组">Previous</button><span id="curveGroup"></span><button id="next" data-zh="下一组">Next</button><button id="play" data-zh="回放曲线">Replay</button></div>
+        <figcaption data-zh="每个点取 50 条路径的均值。横轴为第 2 至 12 次探测。轻触或悬停可比较同一次探测的数值。">Each point averages 50 paths. The horizontal axis covers probe occurrences 2 to 12. Tap or hover to compare the same occurrence across agents.</figcaption>
+      </figure>
+      <p id="curveText" aria-live="polite"></p>
+    </section>
+    <section id="transfer">
+      <h2 data-zh="新经验会抵消先前的收获吗？">Recent experience can undo earlier gains</h2>
+      <p data-zh="前面的两类历史是独立采样的。为了单独观察迁移方向切换时的变化，我们在 BigCodeBench 上选取 30 道共同的探测题。每做 5 个任务就复测一次，比较第二组任务前后的分数。每条序列运行 5 次。">The two histories above are sampled independently. In a separate BigCodeBench experiment we held 30 probes in common, tested after each block of five tasks, and measured how scores changed across the second block. Each sequence ran five times.</p>
+      <div class="contrast">
+        <div><h3 data-zh="先干扰，再帮助">Interference, then help</h3><b>7 <small data-zh="个智能体 / 共 8 个">of 8 agents</small></b><p data-zh="第二组任务后分数回升。BGE-M3 RAG 的平均分回升了 12.0 个百分点。">improved after the switch. BGE-M3 RAG gained 12.0 percentage points on average.</p></div>
+        <div><h3 data-zh="先帮助，再干扰">Help, then interference</h3><b>5 <small data-zh="个智能体 / 共 8 个">of 8 agents</small></b><p data-zh="第二组任务后分数下降。SimpleMem 的平均分下降了 10.0 个百分点。">lost ground after the switch. SimpleMem dropped 10.0 percentage points on average.</p></div>
+      </div>
+      <p data-zh="这里的「回升」只说明分数高于上一次探测。它不意味着智能体已经找回了先前丢掉的全部分数。">A recovery here means an improvement over the previous check. An agent can recover some ground and still finish below its starting score.</p>
+    </section>
+    <section id="leaderboard">
+      <h2 data-zh="平均分第一，遗忘也最少吗？">Does the top scorer forget the least?</h2>
+      <p data-zh="如果按平均分选智能体，两种历史给出的选择一致。代码生成选 AutoSkill，多轮工具调用选 Clin。如果看前向迁移、后向迁移或遗忘量，两个数据集上的第一名都会随历史改变。">AutoSkill leads on average performance in code generation and Clin in multi-turn tool use under both histories. For each of the other three metrics, changing the history changes the leader on both benchmarks.</p>
+      <figure><div class="toolbar">
+      <div class="tabs" data-key="board" role="group" aria-label="Benchmark"><button>BigCodeBench</button><button>WildToolBench</button></div>
+      <div class="tabs conditions" role="group" aria-label="History" data-key="history"><button data-zh="正迁移为主">Positive-dominant</button><button data-zh="负迁移为主">Negative-dominant</button></div></div>
+      <div class="tablebox"><table class="board"><thead><tr><th id="agentHead" data-zh="智能体">Agent</th><th scope="col"><button data-col="0">AP<i aria-hidden="true"></i></button></th><th scope="col"><button data-col="1">FWT<i aria-hidden="true"></i></button></th><th scope="col"><button data-col="2">BWT<i aria-hidden="true"></i></button></th><th scope="col"><button data-col="3">FGT<i aria-hidden="true"></i></button></th></tr></thead><tbody id="standings"></tbody></table></div>
+      <div class="boardnote"><span id="stat" aria-live="polite"></span><a href="table-1.csv" download data-zh="下载表 1 · CSV">Download CSV</a></div>
+      <figcaption data-zh="点击列名排序。AP 以百分比表示，其余三项为百分点。每个条件包含 50 条路径，表中排名仅比较均值。无记忆基线只报告 AP。">Select a column to sort. AP is a percentage. Other metrics use percentage points. Ranks compare means over 50 paths per condition. Only AP is reported for the memory-free baseline.</figcaption>
+      </figure>
+      <dl id="definitions"></dl>
+    </section>
+    <section id="citation">
+      <h2 data-zh="引用">Citation</h2>
+      <div class="citation"><div class="citebar"><b>BibTeX</b><a href="citation.bib" download>.bib</a><button id="copy"><svg><use href="#icon-copy"/></svg><span data-zh="复制引用">Copy citation</span></button></div><pre id="bib"></pre></div>
+    </section>
+    <footer><a href="#home">PATH-Bench</a><a href="https://arxiv.org/abs/2608.01149">arXiv 2608.01149v2</a><a href="https://github.com/Xidong-Yang/Pathbench/blob/main/NOTICE.md" data-zh="数据来源">Attribution</a></footer>
+  </article>
+</div>
+</main></body></html>
