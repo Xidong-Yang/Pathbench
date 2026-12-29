@@ -66,34 +66,35 @@ figure{margin:30px 0 23px;min-width:0}
 #retention .legend span+span:before{background:repeating-linear-gradient(90deg,var(--orange) 0 5px,transparent 5px 8px)}
 .scaleNote,.boardnote,figcaption{font-size:.91rem;color:var(--muted);line-height:1.58}
 figcaption{margin-top:18px}
-:is(#experience,#retention) figure{max-width:740px;margin:22px auto 18px}
-:is(#experience,#retention) .toolbar{margin-bottom:12px}
+:is(#experience,#retention) figure{max-width:700px;margin:18px auto 16px}
+#experience figure{max-width:628px}
+:is(#experience,#retention) .toolbar{margin-bottom:8px}
 :is(#experience,#retention) figcaption{margin-top:12px}
-#gains{--agent:130px;--num:62px;font-variant-numeric:tabular-nums}
-.gainRow,.axis{display:grid;grid-template-columns:var(--agent) minmax(0,1fr) var(--num) var(--num);gap:10px;align-items:center;font-size:.96rem}
+#gains{--agent:115px;--num:54px;font-variant-numeric:tabular-nums}
+.gainRow,.axis{display:grid;grid-template-columns:var(--agent) minmax(0,1fr) var(--num) var(--num);gap:8px;align-items:center;font-size:.9rem}
 .gainRow{border-top:1px solid #edf0f5;font-weight:550}
 .gainRow:hover{background:#fafbff}
 .gainRow b{font-weight:630;text-align:right}
 .gainRow b:first-of-type,.plus{color:var(--blue)}
 .gainRow b:last-child,.minus{color:#bd4422}
-.gainTrack{display:grid;align-content:center;gap:3px;height:36px;background:linear-gradient(#98a3b5,#98a3b5) center / 1px 100% no-repeat}
-.gainTrack i{position:relative;height:8px;background:var(--blue);border-radius:2px}
+.gainTrack{display:grid;align-content:center;gap:2px;height:28px;background:linear-gradient(#98a3b5,#98a3b5) center / 1px 100% no-repeat}
+.gainTrack i{position:relative;height:6px;background:var(--blue);border-radius:2px}
 .gainTrack i+i{background:var(--orange)}
 .axis{color:var(--muted);font-size:.87rem;padding:2px 0 6px}
 .axis div{display:flex;justify-content:space-between}
 .axis small{grid-column:span 2;text-align:right;font-size:inherit}
-#curves{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;margin:14px 0 0}
+#curves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px auto 0}
 .curve{min-width:0;position:relative}
-.curveHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:660}
-.curveHead span{font-size:.9rem;font-weight:630;font-variant-numeric:tabular-nums;display:flex;gap:13px}
+.curveHead{font-weight:660;font-size:.91rem;line-height:1.4}
+.curveHead span{display:flex;gap:10px;font-size:.855rem;font-variant-numeric:tabular-nums;margin-top:2px}
 .curve svg{margin-top:4px;display:block;width:100%;stroke:none;height:auto;overflow:visible;touch-action:pan-y;cursor:crosshair}
-.curve svg text{font:16px var(--sans);fill:var(--muted);user-select:none}
+.curve svg text{font:14px var(--sans);fill:var(--muted);user-select:none}
 .curve .guide{stroke:#dae2ef;stroke-width:1}
 .curve .zero{stroke:#adb9c9;stroke-width:1.2}
-.curve .series{stroke-width:2.65;fill:none;stroke-linejoin:round}
-.curve .marker{stroke:#a1abbd;stroke-dasharray:3 5}
+.curve .series{stroke-width:2.1;fill:none;stroke-linejoin:round}
+.curve .marker{stroke:#a1abbd;stroke-dasharray:3 3}
 #probeReadout{font-weight:630;color:var(--body);font-variant-numeric:tabular-nums}
-.pager{gap:19px;justify-content:center;margin-top:14px;font-weight:580;font-size:.94rem}
+.pager{gap:19px;justify-content:center;margin-top:10px;font-weight:580;font-size:.94rem}
 .pager button{color:var(--blue);border-bottom:1px solid #cdd8fa;padding:4px 0}
 .pager #play{min-width:64px}
 .pager span{color:var(--muted);font-weight:490}
@@ -175,8 +176,7 @@ html[lang=zh-CN] .title p{font-size:clamp(1.2rem,1.8vw,1.62rem)}
   :is(#experience,#retention) figure{margin-block:16px}
   :is(#experience,#retention) .toolbar{row-gap:0}
   :is(#experience,#retention) .legend{padding-block:3px 8px}
-  #curves{column-gap:20px}
-  .curveHead{flex-wrap:wrap}
+  #curves{gap:12px}
   #gains{--agent:119px;--num:54px}
   .gainRow,.axis{gap:6px;font-size:.895rem}
   th,td{font-size:.93rem;padding:13px 8px}
@@ -207,9 +207,9 @@ html[lang=zh-CN] .title p{font-size:clamp(1.2rem,1.8vw,1.62rem)}
   .legend span:before{width:13px}
   #gains{--agent:100px;--num:45px}
   .gainRow,.axis{gap:4px;font-size:.83rem;line-height:1.25}.axis{font-size:.77rem}
-  .gainTrack{height:34px}
+  .gainTrack{height:27px}
   .scaleNote,.boardnote,figcaption{font-size:.878rem}.scaleNote{gap:5px}
-  #curves{grid-template-columns:1fr;gap:12px;margin:12px auto 0;max-width:410px}
+  #curves{grid-template-columns:repeat(2,minmax(0,1fr));max-width:388px}
   .pager{font-size:.88rem;gap:14px;margin-top:10px}
   .pager #play{min-width:50px}
   .board td:first-child span{width:18px;font-size:.78rem}
@@ -234,7 +234,7 @@ html[lang=zh-CN] .title p{font-size:clamp(1.2rem,1.8vw,1.62rem)}
   .board td:first-child span{display:none}
   .tabs{gap:12px}
 }
-@media(max-width:360px),(min-width:621px) and (max-width:740px){.curve svg text{font-size:18px}}
+@media(max-width:355px),(min-width:621px) and (max-width:710px){.curve svg text{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media(min-width:621px) and (max-width:850px){.title{flex-basis:52%}.title p{font-size:1.25rem}}

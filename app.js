@@ -34,8 +34,9 @@ function showGains() {
 const smallScreen = matchMedia('(max-width:620px)');
 let group=0, tick=10, timer=null, paused=false;
 const groupSize=()=>smallScreen.matches?2:4;
-const xPos=i=>39+i*35.8;
-const plotHeight=120;
+const plotLeft=32, stepX=14;
+const xPos=i=>plotLeft+i*stepX;
+const plotHeight=81;
 const plotBottom=10+plotHeight;
 const yPos=v=>10+((state.curves ? 4 : 10)-v)*plotHeight/(state.curves?12:30);
 const colors=['#214fd4','#e15328'];
@@ -71,11 +72,11 @@ function showCurves() {
   stopReplay();
   const d=state.curves, count=groupSize(), start=group*count;
   const ticks=d?[4,0,-4,-8]:[10,0,-10,-20];
-  const grid=ticks.map(n=>'<line class="'+(n?'guide':'zero')+'" x1="39" x2="397" y1="'+yPos(n)+'" y2="'+yPos(n)+'"/><text x="30" y="'+(yPos(n)+5)+'" text-anchor="end">'+signed(n,0)+'</text>').join('');
-  const axis=[0,2,4,6,8,10].map(i=>'<text x="'+xPos(i)+'" y="'+(plotBottom+23)+'" text-anchor="middle">'+(i+2)+'</text>').join('');
+  const grid=ticks.map(n=>'<line class="'+(n?'guide':'zero')+'" x1="'+xPos(0)+'" x2="'+xPos(10)+'" y1="'+yPos(n)+'" y2="'+yPos(n)+'"/><text x="26" y="'+(yPos(n)+5)+'" text-anchor="end">'+signed(n,0)+'</text>').join('');
+  const axis=[0,2,4,6,8,10].map(i=>'<text x="'+xPos(i)+'" y="'+(plotBottom+19)+'" text-anchor="middle">'+(i+2)+'</text>').join('');
   const graphs=agents.slice(1+start,1+start+count).map((name,k)=>{
-    const lines=colors.map((color,h)=>'<polyline stroke="'+color+'" class="series" '+(h?'stroke-dasharray="6 4"':'')+'/><circle r="4.7" stroke="white" stroke-width="1.6" fill="'+color+'"/>').join('');
-    return '<div class="curve" data-agent="'+(k+start)+'"><div class="curveHead">'+name+'<span><b class="plus"></b><b class="minus"></b></span></div><svg viewBox="0 0 410 '+(plotBottom+31)+'" role="slider" aria-label="'+name+' '+tr('probe occurrence','探测次数')+'" aria-valuemin="2" aria-valuemax="12" tabindex="0">'+grid+axis+'<line class="marker" y1="8" y2="'+plotBottom+'"/>'+lines+'</svg></div>';
+    const lines=colors.map((color,h)=>'<polyline stroke="'+color+'" class="series" '+(h?'stroke-dasharray="4 3"':'')+'/><circle r="3.8" stroke="white" stroke-width="1.2" fill="'+color+'"/>').join('');
+    return '<div class="curve" data-agent="'+(k+start)+'"><div class="curveHead">'+name+'<span><b class="plus"></b><b class="minus"></b></span></div><svg viewBox="0 0 184 '+(plotBottom+25)+'" role="slider" aria-label="'+name+' '+tr('probe occurrence','探测次数')+'" aria-valuemin="2" aria-valuemax="12" tabindex="0">'+grid+axis+'<line class="marker" y1="8" y2="'+plotBottom+'"/>'+lines+'</svg></div>';
   });
   $('#curves').innerHTML=graphs.join('');
   $('#curveGroup').textContent=(start+1)+'–'+(start+count)+' / 8';
@@ -87,10 +88,10 @@ function showCurves() {
       const point=svg.createSVGPoint();
       point.x=e.clientX;point.y=e.clientY;
       const pos=point.matrixTransform(svg.getScreenCTM().inverse());
-      stopReplay();showTick(Math.round((pos.x-39)/35.8));
+      stopReplay();showTick(Math.round((pos.x-plotLeft)/stepX));
     };
     svg.onpointerdown=inspect;
-    svg.onpointermove=e=>{if(e.pointerType==='mouse'&&!timer)inspect(e)};
+    svg.onpointermove=e=>{if(!timer&&(e.pointerType==='mouse'||e.buttons))inspect(e)};
     svg.onpointerleave=e=>{if(e.pointerType==='mouse'&&!timer)showTick(10)};
     svg.onkeydown=e=>{
       const next={ArrowRight:tick+1,ArrowUp:tick+1,ArrowLeft:tick-1,ArrowDown:tick-1,Home:0,End:10}[e.key];
